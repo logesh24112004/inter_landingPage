@@ -19,10 +19,10 @@ const Index = () => {
           {/* Hero Section */}
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent animate-fade-in">
-              Developer Workspace
+              {/* Developer Workspace */}  Let's Build With Us
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '0.2s' }}>
-              The ultimate collaborative environment for modern development teams
+            Contact Us To Get Started, Get Touch With Us
             </p>
           </div>
 

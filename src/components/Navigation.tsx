@@ -16,11 +16,11 @@ export const Navigation = () => {
                 <span className="bg-primary/20 text-primary px-2 py-0.5 rounded-full text-xs">2</span>
               </a>
               <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">Blog</a>
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">Changelog</a>
+              {/* <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">Changelog</a> */}
             </div>
           </div>
           <Button className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-2 rounded-full font-medium">
-            Join waitlist
+            Login
           </Button>
         </div>
       </div>

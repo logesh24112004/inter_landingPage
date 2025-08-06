@@ -22,7 +22,7 @@ export const FeatureCard = ({
 }: FeatureCardProps) => {
   // Assign different animation variants to cards
   const getCardVariant = () => {
-    const variants = ['default', 'glow', 'magnetic', 'scale'] as const;
+    const variants = ['scale'] as const;
     const hash = title.split('').reduce((a, b) => a + b.charCodeAt(0), 0);
     return variants[hash % variants.length];
   };

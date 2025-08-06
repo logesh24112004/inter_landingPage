@@ -32,8 +32,8 @@ export const GlobeAnimation = () => {
     const particles = particlesRef.current;
     particles.length = 0;
     
-    const radius = Math.min(canvas.width, canvas.height) * 0.25;
-    const centerX = canvas.width / 2;
+    const radius = Math.min(canvas.width, canvas.height) * 0.4;
+    const centerX = canvas.width / 2 - 120;
     const centerY = canvas.height / 2;
 
     // Create base globe particles (land masses)
@@ -61,18 +61,18 @@ export const GlobeAnimation = () => {
 
     // Define major country/city coordinates (lat, lng converted to 3D)
     const countries = [
-      { name: 'New York', lat: 40.7128, lng: -74.0060 },
-      { name: 'London', lat: 51.5074, lng: -0.1278 },
-      { name: 'Tokyo', lat: 35.6762, lng: 139.6503 },
-      { name: 'Sydney', lat: -33.8688, lng: 151.2093 },
-      { name: 'Dubai', lat: 25.2048, lng: 55.2708 },
-      { name: 'Singapore', lat: 1.3521, lng: 103.8198 },
-      { name: 'Mumbai', lat: 19.0760, lng: 72.8777 },
-      { name: 'São Paulo', lat: -23.5505, lng: -46.6333 },
-      { name: 'Cape Town', lat: -33.9249, lng: 18.4241 },
-      { name: 'Moscow', lat: 55.7558, lng: 37.6176 },
-      { name: 'Berlin', lat: 52.5200, lng: 13.4050 },
-      { name: 'Paris', lat: 48.8566, lng: 2.3522 },
+      { name: '', lat: 40.7128, lng: -74.0060 },
+      { name: '', lat: 51.5074, lng: -0.1278 },
+      { name: '', lat: 35.6762, lng: 139.6503 },
+      { name: '', lat: -33.8688, lng: 151.2093 },
+      { name: '', lat: 25.2048, lng: 55.2708 },
+      { name: '', lat: 1.3521, lng: 103.8198 },
+      { name: '', lat: 19.0760, lng: 72.8777 },
+      { name: '', lat: -23.5505, lng: -46.6333 },
+      { name: '', lat: -33.9249, lng: 18.4241 },
+      { name: '', lat: 55.7558, lng: 37.6176 },
+      { name: '', lat: 52.5200, lng: 13.4050 },
+      { name: '', lat: 48.8566, lng: 2.3522 },
     ];
 
     // Convert country coordinates to 3D positions
@@ -125,9 +125,17 @@ export const GlobeAnimation = () => {
       lastActivation: number;
     }> = [];
 
-    // Create connections between countries
+    // Create fewer connections between countries (each to 2 random others)
     for (let i = 0; i < countryPoints.length; i++) {
-      for (let j = i + 1; j < countryPoints.length; j++) {
+      // Get 2 unique random indices (not self)
+      const indices = [];
+      while (indices.length < 2 && countryPoints.length > 1) {
+        const rand = Math.floor(Math.random() * countryPoints.length);
+        if (rand !== i && !indices.includes(rand)) {
+          indices.push(rand);
+        }
+      }
+      indices.forEach(j => {
         connections.push({
           from: i,
           to: j,
@@ -136,7 +144,7 @@ export const GlobeAnimation = () => {
           active: false,
           lastActivation: 0
         });
-      }
+      });
     }
 
     let animationTime = 0;
@@ -150,7 +158,7 @@ export const GlobeAnimation = () => {
         if (!particle.isCountry) {
           ctx.beginPath();
           ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-          ctx.fillStyle = `hsla(220, 30%, 40%, ${particle.alpha * 0.6})`;
+          ctx.fillStyle = `hsla(220, 30%, 40%, ${particle.alpha * 0.3})`;
           ctx.fill();
         }
       });
@@ -201,7 +209,7 @@ export const GlobeAnimation = () => {
                 ctx.lineTo(x2, y2);
                 
                 const alpha = Math.max(0, 1 - Math.abs(connection.progress - segmentProgress) * 2);
-                ctx.strokeStyle = `hsla(263, 85%, 70%, ${alpha * 0.8})`;
+                ctx.strokeStyle = `hsla(263, 85%, 70%, ${alpha * 0.5})`;
                 ctx.lineWidth = 2;
                 ctx.stroke();
                 
@@ -237,11 +245,11 @@ export const GlobeAnimation = () => {
         // Outer glow
         ctx.beginPath();
         ctx.arc(point.x, point.y, 12 * pulse, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(220, 70%, 60%, 0.2)`;
+        ctx.fillStyle = `hsla(220, 70%, 60%, 0.1)`;
         ctx.fill();
         
         // Country labels
-        ctx.fillStyle = 'hsla(210, 40%, 98%, 0.8)';
+        ctx.fillStyle = 'hsla(210, 40%, 98%, 0.5)';
         ctx.font = '12px system-ui';
         ctx.textAlign = 'center';
         ctx.fillText(point.name, point.x, point.y - 15);
@@ -263,7 +271,7 @@ export const GlobeAnimation = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 pointer-events-none opacity-60"
+      className="absolute inset-0 pointer-events-none opacity-30"
       style={{ zIndex: 1 }}
     />
   );

@@ -125,6 +125,7 @@ export const InteractiveCard = ({
         'interactive-card card-glow rounded-xl p-6 backdrop-blur-sm relative',
         'transition-all duration-300 ease-out transform-gpu',
         'group cursor-pointer',
+        'hover:scale-105 hover:shadow-[0_0_32px_8px_rgba(80,120,255,0.25)]',
         isVisible ? 'animate-fade-in' : 'opacity-0',
         getVariantClasses(),
         className
