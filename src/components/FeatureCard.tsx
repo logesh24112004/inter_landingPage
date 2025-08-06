@@ -20,11 +20,19 @@ export const FeatureCard = ({
   className,
   size = 'default'
 }: FeatureCardProps) => {
+  // Assign different animation variants to cards
+  const getCardVariant = () => {
+    const variants = ['default', 'glow', 'magnetic', 'scale'] as const;
+    const hash = title.split('').reduce((a, b) => a + b.charCodeAt(0), 0);
+    return variants[hash % variants.length];
+  };
+
   return (
     <InteractiveCard 
       delay={delay}
+      variant={getCardVariant()}
       className={cn(
-        'group cursor-pointer',
+        'group cursor-pointer hover:shadow-2xl',
         size === 'large' ? 'md:col-span-2' : '',
         className
       )}

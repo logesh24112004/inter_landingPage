@@ -2,6 +2,7 @@ import { Navigation } from '@/components/Navigation';
 import { FeatureCard } from '@/components/FeatureCard';
 import { CodeBlock } from '@/components/CodeBlock';
 import { CursorGlow } from '@/components/CursorGlow';
+import { GlobeAnimation } from '@/components/GlobeAnimation';
 import { Calendar, Code, Zap, Users, GitBranch, MessageSquare, Activity, Bot, Shield, Sparkles } from 'lucide-react';
 
 const Index = () => {
@@ -25,8 +26,14 @@ const Index = () => {
             </p>
           </div>
 
-          {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          {/* Features Grid with Globe Background */}
+          <div className="relative">
+            {/* Globe Animation Background */}
+            <div className="absolute inset-0 -top-20 -bottom-20">
+              <GlobeAnimation />
+            </div>
+            
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
             <FeatureCard
               icon={<Calendar className="w-5 h-5 text-primary" />}
               title="Meet"
@@ -101,6 +108,7 @@ const Index = () => {
               description="Automate repetitive tasks and focus on what matters."
               delay={1100}
             />
+            </div>
           </div>
 
           {/* Bottom CTA */}
